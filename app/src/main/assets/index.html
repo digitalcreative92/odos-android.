@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#0b1f4b"><link rel="icon" type="image/png" href="odos-icon.png"><link rel="apple-touch-icon" href="odos-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ODOS"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ODOS: seguimiento y evaluación de procesos por etapas, con respaldo local."><title>ODOS · Seguimiento y Evaluación de Procesos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--bg:#fff;--inp:#f3f6fb;--card:#fff;--tx:#0b1f4b;--mu:#4d5b78;--bd:#d5ddec;--c:#0a9bef;--s:#d9f0fd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.e1{--c:#f5c400;--s:#fff4c2}.e2{--c:#2db43c;--s:#dff5e2}.e3{--c:#0a9bef;--s:#d9f0fd}
+header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(90deg,#fff4c2,#dff5e2,#d9f0fd);color:#0b1f4b}
+header img{height:56px}h1{font-size:20px;margin:0}header p,#login p{margin:2px 0 0;font-size:13px;opacity:.8}
+nav{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+button,select,input,textarea{font:inherit}
+nav button,.stg button{flex:1;white-space:nowrap;padding:9px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+nav button.on{background:#0b1f4b;color:#fff}
+.stg{display:flex;gap:6px;margin:10px 0}.stg button{border:2px solid var(--c);background:var(--s);color:#0b1f4b}.stg button.on{background:var(--c);font-weight:700}
+main{padding:4px 12px 20px;max-width:900px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(11,31,75,.08)}.cq{background:#0b1f4b;color:#fff;margin:-12px -12px 10px;padding:9px 12px;border-radius:13px 13px 0 0;font-weight:700}.yr{display:flex;align-items:center;gap:10px;margin:24px 0 4px;font-size:20px;font-weight:800;color:#0b1f4b}.yr:after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#f5c400,#2db43c,#0a9bef)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1;min-width:130px}
+input,select,textarea{padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--inp);color:var(--tx);width:100%;box-sizing:border-box}
+button.pri{background:#0b1f4b;color:#fff;border:0;border-radius:9px;padding:9px 14px}
+button.sec2{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:9px 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips span{background:var(--inp);border:1px solid var(--bd);border-radius:8px;padding:3px 8px;font-size:12px}
+.chips b{color:var(--tx)}small,.mu{color:var(--mu)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:center}
+thead th{background:var(--c);color:#0b1f4b}
+tbody th{text-align:left;font-weight:500;min-width:140px;max-width:170px}
+th:first-child{position:sticky;left:0;background:var(--card);z-index:1}thead th:first-child{background:var(--c)}
+td input{width:52px;padding:5px 2px;text-align:center;font-size:14px}
+.sec td{background:var(--s);color:#0b1f4b;font-weight:700;text-align:left;font-size:12px;letter-spacing:.04em}
+.t{font-weight:700}canvas{width:100%;border-radius:12px;border:1px solid var(--bd);background:#fff}
+.up{color:#1a8f2c;font-weight:700}.dn{color:#d23b3b;font-weight:700}
+#login{background-color:#fff;background-image:linear-gradient(#ffffffd9,#ffffffd9),url("odos-banner.jpg");background-size:cover;background-position:center;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#0b1f4b}
+#login input{max-width:240px;text-align:center;font-size:22px;letter-spacing:.3em;background:#fff;color:#0b1f4b}
+footer{text-align:center;font-size:12px;padding:14px;color:var(--mu)}a{color:inherit}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;background:#0b1f4b;color:#fff;padding:11px 18px;border-radius:14px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:20}
+</style></head><body>
+<div id="login"><img class="lg" alt="ODOS" style="height:150px"><h1 style="font-size:24px">ODOS</h1><p>Seguimiento y Evaluación de Procesos</p><input id="code" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="off"><button class="pri" id="go">Entrar</button><b id="lerr" style="color:#c0262d;font-size:13px"></b>
+<a id="req">Solicitar nuevo código</a>
+<small>App por: Oscar Roberto Osorio Garcia<br>Contacto: Digitalcreative92@gmail.com</small></div>
+<div id="app" hidden>
+<header><img class="lg" alt="ODOS"><div><h1>ODOS</h1><p>ODOS · Seguimiento y Evaluación de Procesos</p></div></header>
+<nav id="nav"><button id="back" type="button">← Atrás</button><button data-v="list" class="on">Cuatrimestres</button><button data-v="cap">Captura</button><button data-v="cmp">Comparar</button><button data-v="con">Contacto</button></nav>
+<main>
+<section id="v-list"><div class="card"><b>Nuevo cuatrimestre</b><div class="row"><select id="nq"></select><select id="ny"></select><button class="pri" id="add">Crear</button></div><small>Elige el cuatrimestre y el año, toca <b>Crear</b> y se abrirá la captura.</small></div><div id="lst"></div></section>
+<section id="v-cap" hidden><div class="card"><div class="cq" id="cban"></div><small>Cuatrimestre guardado</small><select id="csel"></select>
+<div class="row"><select id="mq"></select><select id="my"></select><input data-m="pastor" placeholder="Pastor"><input data-m="pres" placeholder="Presbiterio"><input data-m="col" placeholder="Nombre de la iglesia"><input data-m="district" placeholder="Distrito"></div></div>
+<div class="stg" id="stg"></div><div class="tw e1" id="tw"></div><div class="row"><button class="pri" id="pdfc">PDF completo</button><button class="sec2" id="pdfstage">PDF de esta etapa</button></div><p class="mu"><small>Total = suma de semanas. Prom. = total ÷ semanas con dato. Se guarda solo.</small></p></section>
+<section id="v-cmp" hidden><div class="card"><div class="row"><div><small>Anterior</small><select id="ca"></select></div><div><small>Actual</small><select id="cb"></select></div></div>
+<div class="stg" id="cstg"></div><select id="csec"></select></div><div id="cbox"><canvas id="cv"></canvas><div class="tw" style="margin-top:10px"><table id="ctab"></table></div>
+<div class="row"><button class="pri" id="pdfk">Descargar PDF comparativo (etapa completa)</button></div></div><p id="cmsg" class="mu" hidden>Necesitas al menos 2 cuatrimestres guardados para comparar.</p></section>
+<section id="v-con" hidden><div class="card"><b>Contacto y sugerencias</b><p class="mu">Escribe tu mensaje y se abrirá tu correo listo para enviar a Digitalcreative92@gmail.com.</p>
+<select id="ct"><option>Sugerencia</option><option>Reportar un problema</option><option>Solicitar nuevo código</option></select><div class="row"><input id="cn" placeholder="Tu nombre / iglesia"></div><div class="row"><textarea id="cm" rows="4" placeholder="Mensaje"></textarea></div><div class="row"><button class="pri" id="cs">Enviar por correo</button></div></div>
+<div class="card"><b>Contacto</b><p><a href="https://wa.me/529371694092" target="_blank" rel="noopener">Solicitar ayuda por WhatsApp</a> · <a href="mailto:digitalcreative92@gmail.com">Correo</a></p></div><div class="card"><b>Respaldo de datos</b><p class="mu">Tus cuatrimestres se guardan en este dispositivo. Descarga un respaldo de vez en cuando.</p><div class="row"><button class="sec2" id="bx">Descargar respaldo</button><button class="sec2" id="bi">Restaurar respaldo</button><input type="file" id="bf" accept=".json" hidden></div><div class="row"></div></div></section>
+</main><footer>App por: Oscar Roberto Osorio Garcia · Contacto: <a href="mailto:digitalcreative92@gmail.com">Digitalcreative92@gmail.com</a> · <a href="https://wa.me/529371694092" target="_blank" rel="noopener">WhatsApp 9371694092</a></footer></div>
+<div id="toast" hidden></div><div id="preview" hidden style="position:fixed;inset:0;background:#0009;z-index:50;padding:12px"><div style="background:white;border-radius:12px;height:100%;display:flex;flex-direction:column"><div class="row" style="padding:8px"><b style="flex:1">Vista previa del documento</b><button class="sec2" id="previewClose">Cerrar</button><button class="pri" id="previewDownload">Descargar</button></div><iframe id="previewFrame" title="Vista previa PDF" style="border:0;flex:1;width:100%"></iframe></div></div>
+<script src="config.js"></script>
+<script>
+const LOGO="odos-icon.png";
+const SEC=[["MEP",["Total de Miembros","M. Involucrados","Total de Células"]],["PLANEACIÓN",["H. Baut. Planeación","H. Faltaron Planeación"]],["REUNIÓN DE ALCANCE",["H. Baut. Alcance","Amigos Alcance","Niños","Privilegios","Restauración","Ofrendas Alcance"]],["CULTO INSPIRADOR",["Hermanos bautizados a la iglesia","Amigos a la iglesia","Niños a la iglesia"]],["ESPIRITUALIDAD FERVIENTE",["Oración del Pastor","Lectura Bíblica del Pastor","Ayuno del Pastor","Oración del Grupo","Lectura Bíblica del Grupo","Ayuno del Grupo"]],["PROCESO ACTUAL",["Amigos anotados","Ganar","Consolidar","Discipular"]],["TRABAJO DE CAMPO",["Padres o madres espirituales","Hijos espirituales","Evangelismo personal","Evento de restauración","Evento levántate","Consolidación personal","Evento únete","Discipulado personal","Evento de lanzamiento"]],["ESCUELAS",["ECO 1","ECO 2","ECO 3","Escuela de ministerios","DNA"]]];
+const ROWS=[];SEC.forEach((s,i)=>s[1].forEach(l=>ROWS.push({s:i,l})));
+const NW={1:6,2:5,3:5},COL={1:["#f5c400","#fff4c2"],2:["#2db43c","#dff5e2"],3:["#0a9bef","#d9f0fd"]};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>typeof v=="number",sum=a=>a.reduce((t,v)=>t+(num(v)?v:0),0),cnt=a=>a.filter(num).length,avg=a=>cnt(a)?sum(a)/cnt(a):0,f=n=>Math.round(n*100)/100;
+document.querySelectorAll("img.lg").forEach(i=>i.src=LOGO);
+let DB=null,st=1,cst=1,ca=null,cb=null;
+try{DB=JSON.parse(localStorage.getItem("odos_data")||localStorage.getItem("iafcj2"))}catch(e){}
+if(!DB||!DB.list||!DB.list.length){const n=new Date(),y=Math.min(2037,Math.max(2024,n.getFullYear())),q=Math.floor(n.getMonth()/4)+1,d={};for(const k of[1,2,3])d[k]=ROWS.map(()=>Array(NW[k]).fill(null));DB={list:[{id:"c"+Date.now(),name:"",q,y,pastor:"",pres:"",col:"",d}]}}
+const QN=["1.er","2.º","3.er"],qn=(q,y)=>`${QN[q-1]} Cuatrimestre ${y}`;
+function norm(){DB.list.forEach(c=>{if(!c.q){const m=/(\d).*?(\d{4})/.exec(c.name||"");c.q=m?Math.min(3,Math.max(1,+m[1])):1;c.y=m?+m[2]:new Date().getFullYear()}c.name=qn(c.q,c.y)});DB.list.sort((a,b)=>a.y-b.y||a.q-b.q)}
+norm();
+function fillQY(sq,sy,q,y){sq.innerHTML=QN.map((n,i)=>`<option value="${i+1}"${i+1==q?" selected":""}>${n} Cuatrimestre</option>`).join("");sy.innerHTML=Array.from({length:14},(_,i)=>2024+i).map(a=>`<option${a==y?" selected":""}>${a}</option>`).join("")}
+const save=()=>{try{DB.updatedAt=new Date().toISOString();localStorage.setItem("odos_data",JSON.stringify(DB))}catch(e){toast("No se pudo guardar: descarga un respaldo para proteger tus datos")}};
+const cc=()=>DB.list.find(c=>c.id==DB.cur)||DB.list[DB.list.length-1];
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800)}
+$("req").onclick=()=>{const ok=confirm("Para solicitar un nuevo código, puedes realizar una aportación voluntaria para apoyar el desarrollo de ODOS. ¿Deseas continuar a WhatsApp?");if(ok)window.open("https://wa.me/529371694092?text="+encodeURIComponent("Hola, deseo solicitar un nuevo código de activación para ODOS. Entiendo que puedo realizar una aportación voluntaria para apoyar su desarrollo."),"_blank","noopener")};
+async function H(c){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("ODOS:"+c));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const okH=h=>h===HS.m||HS.c.includes(h);
+const DEV=(()=>{let d=localStorage.getItem("odos_device_id");if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem("odos_device_id",d)}return d})();
+let fails=0;
+$("go").onclick=async()=>{const c=$("code").value.trim(),e=$("lerr");if(fails>=8){e.textContent="Demasiados intentos. Espera y vuelve a intentarlo.";return}
+ if(!/^\d{6}$/.test(c)){e.textContent="Escribe los 6 dígitos del código.";return}
+ const h=await H(c),active=localStorage.getItem("odos_activation_hash"),used=JSON.parse(localStorage.getItem("odos_used_codes")||"[]");
+ if(!okH(h)){fails++;e.textContent="Código no válido. Solicita uno nuevo.";return}
+ if(active===h)return enter();
+ if(used.includes(h)){e.textContent="Este código ya fue activado en este dispositivo. Solicita otro.";return}
+ used.push(h);localStorage.setItem("odos_used_codes",JSON.stringify(used));localStorage.setItem("odos_activation_hash",h);localStorage.setItem("iafcj_ok",h);enter();
+};
+$("code").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
+function enter(){$("login").hidden=true;$("app").hidden=false;DB.cur=DB.cur||cc().id;save();go("list")}
+if(localStorage.getItem("odos_activation_hash")&&okH(localStorage.getItem("odos_activation_hash")))enter();
+let navStack=["list"];function go(v){if(navStack[navStack.length-1]!==v)navStack.push(v);$("back").disabled=navStack.length<2;document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!="v-"+v);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));({list:renderList,cap:renderCap,cmp:renderCmp,con:()=>{}})[v]();scrollTo(0,0)}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.v)go(b.dataset.v)};$("back").onclick=()=>{if(navStack.length>1){navStack.pop();const prev=navStack.pop();go(prev)}};
+function stg(el,k,fn){el.innerHTML=[1,2,3].map(i=>`<button class="e${i}${i==k?" on":""}" data-k="${i}">Etapa ${i}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.k)}}
+const kv=(c,i)=>{const a=[1,2,3].map(k=>c.d[k][i]).filter(cnt).map(avg);return a.length?f(sum(a)/a.length):"—"};
+function renderList(){const la=DB.list[DB.list.length-1],nq=la.q<3?la.q+1:1,ny=Math.min(2037,la.q<3?la.y:la.y+1);fillQY($("nq"),$("ny"),nq,ny);let yr=0;$("lst").innerHTML=DB.list.slice().reverse().map(c=>{const h=c.y!=yr?`<div class="yr">${(yr=c.y)}</div>`:"";return h+`<div class="card"><div class="cq">${esc(c.name)}</div><small>Pastor: ${esc(c.pastor)} · ${esc(c.pres)} · ${esc(c.col)}</small>
+<div class="chips">${[["Miembros",0],["Amigos alcance",6],["Hermanos a la iglesia",11],["Amigos a la iglesia",12],["Ofrendas alcance",10]].map(([n,i])=>`<span>${n}: <b>${kv(c,i)}</b></span>`).join("")}</div>
+<div class="row"><button class="pri" data-a="open" data-id="${c.id}">Abrir</button><button class="sec2" data-a="pdf" data-id="${c.id}">PDF</button><button class="sec2" data-a="del" data-id="${c.id}">Eliminar</button></div></div>`}).join("")}
+$("lst").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id,c=DB.list.find(x=>x.id==id),a=b.dataset.a;
+ if(a=="open"){DB.cur=id;save();go("cap")}else if(a=="pdf")pdfC(c);else if(a=="del"){if(b.dataset.ok){DB.list=DB.list.filter(x=>x.id!=id);if(DB.cur==id)DB.cur=null;save();if(!DB.list.length)DB.list=[mk(1,Math.min(2037,Math.max(2024,new Date().getFullYear())))];renderList()}else{b.dataset.ok=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Eliminar"},3000)}}};
+function mk(q,y){const p=DB.list[DB.list.length-1]||{},d={};for(const k of[1,2,3])d[k]=ROWS.map(()=>Array(NW[k]).fill(null));return{id:"c"+Date.now(),name:qn(q,y),q,y,pastor:p.pastor||"",pres:p.pres||"",col:p.col||"",district:p.district||"",createdAt:new Date().toISOString(),d}}
+$("add").onclick=()=>{const q=+$("nq").value,y=+$("ny").value;const ex=DB.list.find(c=>c.q==q&&c.y==y);if(ex){DB.cur=ex.id;save();toast("Ese cuatrimestre ya existía. Lo abrí para que lo captures.");return go("cap")}const c=mk(q,y);DB.list.push(c);norm();DB.cur=c.id;save();go("cap")};
+function renderCap(){const c=cc();$("cban").textContent=c.name;fillQY($("mq"),$("my"),c.q,c.y);$("csel").innerHTML=DB.list.map(x=>`<option value="${x.id}"${x.id==c.id?" selected":""}>${esc(x.name)}</option>`).join("");
+ document.querySelectorAll("[data-m]").forEach(i=>i.value=c[i.dataset.m]||"");stg($("stg"),st,k=>{st=k;renderCap()});$("tw").className="tw e"+st;
+ const n=NW[st];let h='<table><thead><tr><th>Concepto</th>'+Array.from({length:n},(_,i)=>`<th>Sem. ${i+1}</th>`).join("")+'<th>Total</th><th>Prom.</th></tr></thead><tbody>',last=-1;
+ ROWS.forEach((r,i)=>{if(r.s!=last){last=r.s;h+=`<tr class="sec"><td colspan="${n+3}">${SEC[r.s][0]}</td></tr>`}const a=c.d[st][i];
+ h+=`<tr><th>${r.l}</th>`+a.map((v,w)=>`<td><input type="number" inputmode="decimal" step="any" data-r="${i}" data-w="${w}" value="${v??""}"></td>`).join("")+`<td class="t" id="t${i}">${f(sum(a))}</td><td class="t" id="p${i}">${f(avg(a))}</td></tr>`});
+ $("tw").innerHTML=h+"</tbody></table>"}
+function chQY(){const c=cc(),q=+$("mq").value,y=+$("my").value;if(DB.list.some(x=>x!==c&&x.q==q&&x.y==y)){toast("Ese cuatrimestre ya está guardado");return renderCap()}c.q=q;c.y=y;norm();save();renderCap()}
+$("mq").onchange=$("my").onchange=chQY;
+$("csel").onchange=e=>{DB.cur=e.target.value;save();renderCap()};
+document.querySelectorAll("[data-m]").forEach(i=>i.oninput=()=>{const c=cc();c[i.dataset.m]=i.value;save();if(i.dataset.m=="name")$("csel").selectedOptions[0].textContent=i.value});
+$("tw").oninput=e=>{const i=e.target,r=+i.dataset.r,w=+i.dataset.w,a=cc().d[st][r],v=parseFloat(i.value);a[w]=isNaN(v)?null:v;$("t"+r).textContent=f(sum(a));$("p"+r).textContent=f(avg(a));save()};
+function chart(cv,sec,A,B,k){const ix=ROWS.map((r,i)=>i).filter(i=>ROWS[i].s==sec),W=800,rh=92,H=100+ix.length*rh;cv.width=W;cv.height=H;const g=cv.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0b1f4b";g.font="bold 28px sans-serif";g.fillText(SEC[sec][0]+" · Etapa "+k+" (prom. semanal)",20,40);
+ g.font="22px sans-serif";g.fillStyle="#9aa7bd";g.fillRect(20,56,18,18);g.fillStyle="#0b1f4b";g.fillText(A.name,46,73);g.fillStyle=COL[k][0];g.fillRect(W/2,56,18,18);g.fillStyle="#0b1f4b";g.fillText(B.name,W/2+26,73);
+ const mx=Math.max(1,...ix.map(i=>Math.max(avg(A.d[k][i]),avg(B.d[k][i]))));
+ ix.forEach((i,j)=>{const y=100+j*rh;g.fillStyle="#0b1f4b";g.font="22px sans-serif";g.fillText(ROWS[i].l,20,y+22);
+ [[avg(A.d[k][i]),"#9aa7bd",0],[avg(B.d[k][i]),COL[k][0],1]].forEach(([v,c,o])=>{const w=Math.max(2,(W-170)*v/mx);g.fillStyle=c;g.fillRect(20,y+30+o*27,w,22);g.fillStyle="#0b1f4b";g.font="bold 20px sans-serif";g.fillText(f(v),w+28,y+48+o*27)})})}
+function renderCmp(){const L=DB.list,ok=L.length>1;$("cbox").hidden=!ok;$("cmsg").hidden=ok;$("ca").parentNode.parentNode.parentNode.hidden=!ok;if(!ok)return;
+ if(!L.find(x=>x.id==cb))cb=L[L.length-1].id;if(!L.find(x=>x.id==ca)||ca==cb)ca=(L[L.findIndex(x=>x.id==cb)-1]||L[0]).id;
+ const o=id=>L.map(x=>`<option value="${x.id}"${x.id==id?" selected":""}>${esc(x.name)}</option>`).join("");$("ca").innerHTML=o(ca);$("cb").innerHTML=o(cb);
+ const si=+($("csec").value||0);$("csec").innerHTML=SEC.map((s,i)=>`<option value="${i}"${i==si?" selected":""}>${s[0]}</option>`).join("");stg($("cstg"),cst,k=>{cst=k;renderCmp()});
+ const A=L.find(x=>x.id==ca),B=L.find(x=>x.id==cb);chart($("cv"),si,A,B,cst);
+ $("ctab").innerHTML=`<thead><tr><th>Concepto</th><th>Ant.</th><th>Act.</th><th>Dif.</th></tr></thead><tbody>`+ROWS.map((r,i)=>r.s==si?[r.l,f(avg(A.d[cst][i])),f(avg(B.d[cst][i]))]:null).filter(Boolean).map(([l,a,b])=>{const d=f(b-a);return`<tr><th>${l}</th><td>${a}</td><td>${b}</td><td class="${d>0?"up":d<0?"dn":""}">${d>0?"▲ +":d<0?"▼ ":""}${d}</td></tr>`}).join("")+"</tbody>"}
+$("ca").onchange=e=>{ca=e.target.value;renderCmp()};$("cb").onchange=e=>{cb=e.target.value;renderCmp()};$("csec").onchange=renderCmp;
+const slug=s=>s.normalize("NFD").replace(/[^\w]+/g,"_");
+const NAT=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+let pendingDownload=null,previewUrl=null;
+function stamp(){return new Date().toLocaleString("es-MX",{dateStyle:"short",timeStyle:"medium"})}
+function dated(name){const d=new Date(),z=n=>String(n).padStart(2,"0"),tag=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;return name.replace(/\.pdf$/i,"")+"_"+tag+".pdf"}
+function downloadBlob(name,data){const blob=data instanceof Blob?data:new Blob([data],{type:"application/json"});if(window.AndroidDownloads){const reader=new FileReader();reader.onload=()=>{const b64=String(reader.result).split(",")[1]||"";AndroidDownloads.save(name,blob.type||"application/octet-stream",b64)};reader.readAsDataURL(blob);return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function showPreview(name,blob){pendingDownload={name,blob};if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);$("previewFrame").src=previewUrl;$("preview").hidden=false}
+$("previewClose").onclick=()=>{$("preview").hidden=true;$("previewFrame").src="about:blank";if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null};
+$("previewDownload").onclick=()=>{if(pendingDownload)downloadBlob(pendingDownload.name,pendingDownload.blob);$("previewClose").click()};
+async function dl(name,data){const filename=/\.pdf$/i.test(name)?dated(name):name;const blob=data instanceof Blob?data:new Blob([data],{type:"application/json"});if(/\.pdf$/i.test(filename))showPreview(filename,blob);else{downloadBlob(filename,blob);toast("Respaldo descargado · "+stamp())}}
+function head(doc,sub){doc.setTextColor(11,31,75);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("Evaluación del Proceso",84,40);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text("ODOS · Seguimiento y Evaluación de Procesos",84,54);doc.text(sub,84,67);doc.setFontSize(7);doc.text("Generado: "+stamp(),36,770)}
+function foot(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(93,107,136);doc.text(`App por: Oscar Roberto Osorio Garcia · Digitalcreative92@gmail.com · Pág. ${i}/${n}`,36,780)}}
+function pdfC(c){const doc=new jspdf.jsPDF({unit:"pt",format:"letter"});
+ [1,2,3].forEach((k,x)=>{if(x)doc.addPage();head(doc,c.name+" · Etapa "+k);doc.setFontSize(8.5);doc.text(`Pastor: ${c.pastor}   ·   Presbiterio: ${c.pres}   ·   ${c.col}   ·   Distrito: ${c.district||""}`,36,88);
+ const n=NW[k],body=[];let last=-1;ROWS.forEach((r,i)=>{if(r.s!=last){last=r.s;body.push([{content:SEC[r.s][0],colSpan:n+3,styles:{fillColor:COL[k][1],fontStyle:"bold"}}])}const a=c.d[k][i];body.push([r.l,...a.map(v=>v??""),f(sum(a)),f(avg(a))])});
+ doc.autoTable({startY:96,head:[["Concepto",...Array.from({length:n},(_,i)=>"Sem "+(i+1)),"Total","Prom."]],body,theme:"grid",styles:{fontSize:7.5,cellPadding:1.5,lineColor:[210,216,230],lineWidth:.4,textColor:[11,31,75],halign:"center"},headStyles:{fillColor:COL[k][0],textColor:[11,31,75]},columnStyles:{0:{cellWidth:165,halign:"left"}},margin:{left:36,right:36}})});
+ foot(doc);dl("Evaluacion_"+slug(c.name)+".pdf",doc.output("blob"))}
+$("pdfc").onclick=()=>pdfC(cc());
+function pdfStage(c,k){const doc=new jspdf.jsPDF({unit:"pt",format:"letter"});head(doc,c.name+" · Etapa "+k);doc.setFontSize(8.5);doc.text(`Pastor: ${c.pastor} · Presbiterio: ${c.pres} · Iglesia: ${c.col} · Distrito: ${c.district||""}`,36,88);const n=NW[k],body=[];let last=-1;ROWS.forEach((r,i)=>{if(r.s!==last){last=r.s;body.push([{content:SEC[r.s][0],colSpan:n+3,styles:{fillColor:COL[k][1],fontStyle:"bold"}}])}const a=c.d[k][i];body.push([r.l,...a.map(v=>v??""),f(sum(a)),f(avg(a))])});doc.autoTable({startY:96,head:[["Concepto",...Array.from({length:n},(_,i)=>"Sem "+(i+1)),"Total","Prom." ]],body,theme:"grid",styles:{fontSize:7.5,cellPadding:1.5},headStyles:{fillColor:COL[k][0]},margin:{left:36,right:36}});foot(doc);dl("ODOS_"+slug(c.name)+"_Etapa"+k+".pdf",doc.output("blob"))}
+$("pdfstage").onclick=()=>pdfStage(cc(),st);
+$("pdfk").onclick=()=>{const L=DB.list,A=L.find(x=>x.id==ca),B=L.find(x=>x.id==cb),doc=new jspdf.jsPDF({unit:"pt",format:"letter"}),cv=document.createElement("canvas");
+ head(doc,`Comparativo Etapa ${cst}: ${A.name} vs ${B.name}`);let y=82;SEC.forEach((s,i)=>{chart(cv,i,A,B,cst);const w=500,h=w*cv.height/cv.width;if(y+h>765){doc.addPage();y=36}doc.addImage(cv.toDataURL("image/png"),"PNG",56,y,w,h);y+=h+8});
+ foot(doc);dl("Comparativo_Etapa"+cst+".pdf",doc.output("blob"))};
+$("cs").onclick=()=>{const m=$("cm").value.trim();if(!m)return toast("Escribe un mensaje");const a=document.createElement("a");a.href=`mailto:${MAIL}?subject=${encodeURIComponent($("ct").value+" - ODOS")}&body=${encodeURIComponent(m+"\n\n"+$("cn").value)}`;if(NAT())location.href=a.href;else{a.target="_blank";a.rel="noopener";a.click()}};
+$("bx").onclick=()=>dl("respaldo_ODOS_"+new Date().toISOString().replace(/[:.]/g,"-")+".json",JSON.stringify({...DB,backupCreatedAt:new Date().toISOString()}));$("bi").onclick=()=>$("bf").click();
+$("bf").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.list))throw 0;j.list.forEach(c=>{if(!DB.list.find(x=>x.id==c.id))DB.list.push(c)});norm();save();toast("Respaldo restaurado")}catch(x){toast("Archivo no válido")}};
+
+</script></body></html>
